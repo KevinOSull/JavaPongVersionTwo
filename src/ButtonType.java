@@ -1,0 +1,9 @@
+public enum ButtonType {
+    SET_NUMBER_OF_GAMES,
+    MENU_BUTTON,
+    PAUSE_BUTTON,
+    RESET_GAME,
+    UNKNOWN_TYPE,
+    START_GAME,
+    EXIT_GAME
+}
