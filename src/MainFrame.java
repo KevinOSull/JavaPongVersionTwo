@@ -15,7 +15,7 @@ public class MainFrame extends JFrame {
         this.setVisible(true);
     }
 
-    public void startGame() {
+    public void start(){
         this.remove(mPanel);
         Game game = new Game();
         gamePanel = new MyPanel(this,game);
@@ -25,8 +25,10 @@ public class MainFrame extends JFrame {
         SwingUtilities.invokeLater(() -> {
             gamePanel.requestFocusInWindow();
         });
-        gamePanel.startGame();
+    }
 
+    public void startGame() {
+        gamePanel.startMainGame();
     }
 
     public void returnToMenu() {

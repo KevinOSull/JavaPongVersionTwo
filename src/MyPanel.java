@@ -31,10 +31,12 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
     private GameButton bestOfSevenGameButton = new GameButton(220, 10, 100, 45, "Best of 7", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 245, 35, ButtonType.SET_NUMBER_OF_GAMES, 7,EnabledButton.BUTTON_IS_ENABLED);
     private GameButton bestOfTenGameButton = new GameButton(325, 10, 100, 45, "Best of 10", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 340, 35, ButtonType.SET_NUMBER_OF_GAMES, 10,EnabledButton.BUTTON_IS_ENABLED);
     private GameButton resetGameButton = new GameButton(430, 10, 100, 45, "Reset Game", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 435, 35, ButtonType.RESET_GAME, 0,EnabledButton.BUTTON_IS_ENABLED);
-    private GameButton pauseGameButton = new GameButton(1120, 10, 100, 45, "Pause Game", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 1130, 35, ButtonType.PAUSE_BUTTON, 0,EnabledButton.BUTTON_IS_ENABLED);
+    private GameButton pauseGameButton = new GameButton(1086, 10, 100, 45, "Pause Game", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 1090, 35, ButtonType.PAUSE_BUTTON, 0,EnabledButton.BUTTON_IS_ENABLED);
     private GameButton menuGameButton = new GameButton(985, 10, 100, 45, "Main Menu", Color.RED, Color.BLACK, new Font("Arial", Font.BOLD, 15), 1000, 35, ButtonType.MENU_BUTTON, 0,EnabledButton.BUTTON_IS_ENABLED);
-    private GameButton[] numberOfGameButton = {bestOfThreeGameButton, bestOfFiveGameButton, bestOfSevenGameButton, bestOfTenGameButton, resetGameButton, pauseGameButton, menuGameButton};
+    private GameButton startMainGame = new GameButton(1190,10,100,45,"Start Game",Color.RED,Color.BLACK,new Font("Arial",Font.BOLD,15),1210,35,ButtonType.START_MAIN_GAME,0,EnabledButton.BUTTON_IS_ENABLED);
 
+    private GameButton[]gameButtons = {bestOfThreeGameButton,bestOfFiveGameButton,bestOfSevenGameButton,bestOfTenGameButton};
+    private GameButton[]utilityButtons = {resetGameButton,pauseGameButton,menuGameButton,startMainGame};
 
     private static final int WINDOW_WIDTH = 1300;
     private static final int WINDOW_HEIGHT = 1300;
@@ -59,8 +61,8 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
     }
 
     public void startGame() {
-        gameThread = new Thread(this);
-        gameThread.start();
+       /* gameThread = new Thread(this);
+        gameThread.start();*/
 
     }
 
@@ -91,7 +93,6 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-
         }
     }
 
@@ -162,12 +163,16 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
                 r * 2, r * 2
         );
 
-        drawNumberOfGamesButtons(g2D);
+        drawGameButtons(g2D,gameButtons);
+        drawGameButtons(g2D,utilityButtons);
+        setUpPause(g2D);
+    }
 
-        if (isGameActive()) {
+    private void setUpPause(Graphics2D g2D){
+        if(isGameActive()){
             g2D.setColor(Color.BLUE);
-            g2D.setFont(new Font("Arial", Font.BOLD, 50));
-            g2D.drawString("GAME PAUSED!", 500, 500);
+            g2D.setFont(new Font("Arial",Font.BOLD,50));
+            g2D.drawString("GAME PAUSED!",500,500);
         }
     }
 
@@ -179,13 +184,13 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
         return Color.WHITE;
     }
 
-    private void drawNumberOfGamesButtons(Graphics2D g2D) {
-        for (int i = 0; i < numberOfGameButton.length; i++) {
-            g2D.setColor(numberOfGameButton[i].getButtonColor());
-            g2D.fillRect(numberOfGameButton[i].getButtonX(), numberOfGameButton[i].getButtonY(), numberOfGameButton[i].getButtonWidth(), numberOfGameButton[i].getButtonHeight());
-            g2D.setFont(numberOfGameButton[i].getButtonTextFont());
-            g2D.setColor(numberOfGameButton[i].getTextColor());
-            g2D.drawString(numberOfGameButton[i].getButtonLabel(), numberOfGameButton[i].getButtonTextX(), numberOfGameButton[i].getButtonTextY());
+    private void drawGameButtons(Graphics2D g2D,GameButton arr[]){
+        for(int i = 0; i < arr.length;i++){
+            g2D.setColor(arr[i].getButtonColor());
+            g2D.fillRect(arr[i].getButtonX(), arr[i].getButtonY(), arr[i].getButtonWidth(), arr[i].getButtonHeight());
+            g2D.setFont(arr[i].getButtonTextFont());
+            g2D.setColor(arr[i].getTextColor());
+            g2D.drawString(arr[i].getButtonLabel(), arr[i].getButtonTextX(), arr[i].getButtonTextY());
         }
     }
 
@@ -223,34 +228,34 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        detectButtonClicked(e);
+        detectButtonClicked(e,gameButtons);
+        detectButtonClicked(e,utilityButtons);
     }
 
-    public void detectButtonClicked(MouseEvent e){
+    public void detectButtonClicked(MouseEvent e,GameButton arr[]){
         int clickY = e.getY();
         int clickX = e.getX();
-        for(int i = 0; i < numberOfGameButton.length; i++){
-            if (clickX >= numberOfGameButton[i].getButtonX() && clickX <= numberOfGameButton[i].getButtonX() + numberOfGameButton[i].getButtonWidth() && clickY >= numberOfGameButton[i].getButtonY() && clickY <= numberOfGameButton[i].getButtonY() + numberOfGameButton[i].getButtonHeight()) {
-                if (isButtonEnabled(numberOfGameButton[i])) {
-                    clickedButton = numberOfGameButton[i];
-                    handleButtonClicked(numberOfGameButton[i].getButtonType(), numberOfGameButton[i].getNumberOfGames());
-                    disableButtons();
+        for(int i = 0; i < arr.length; i++){
+            if(clickX >= arr[i].getButtonX() && clickX <= arr[i].getButtonX() + arr[i].getButtonWidth() && clickY >= arr[i].getButtonY() && clickY <= arr[i].getButtonY() + arr[i].getButtonHeight()){
+                if(isButtonEnabled(arr[i])){
+                    clickedButton = arr[i];
+                    handleButtonClicked(arr[i].getButtonType(),arr[i].getNumberOfGames());
                 }
             }
         }
     }
 
     private void disableButtons(){
-        for(int i = 0; i < numberOfGameButton.length;i++){
-            if(numberOfGameButton[i].getButtonType() == ButtonType.SET_NUMBER_OF_GAMES && clickedButton != numberOfGameButton[i]){
-                numberOfGameButton[i].setEnabledButton(EnabledButton.BUTTON_IS_NOT_ENABLED);
-                numberOfGameButton[i].setButtonColor(Color.gray);
+        for(int i = 0; i < gameButtons.length; i++){
+            if(gameButtons[i].getButtonType() == ButtonType.SET_NUMBER_OF_GAMES && clickedButton != gameButtons[i]){
+                gameButtons[i].setEnabledButton(EnabledButton.BUTTON_IS_NOT_ENABLED);
+                gameButtons[i].setButtonColor(Color.gray);
             }
         }
     }
 
     private boolean isButtonEnabled(GameButton button){
-       return button.getEnabledButton(EnabledButton.BUTTON_IS_ENABLED) == EnabledButton.BUTTON_IS_ENABLED;
+        return button.getEnabledButton(EnabledButton.BUTTON_IS_ENABLED) == EnabledButton.BUTTON_IS_ENABLED;
     }
 
     public void handleButtonClicked(ButtonType type, int numberOfGames) {
@@ -261,6 +266,7 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
 
             case SET_NUMBER_OF_GAMES:
                 setNumberOfGames(numberOfGames);
+                disableButtons();
                 break;
 
             case PAUSE_BUTTON:
@@ -269,6 +275,10 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
 
             case RESET_GAME:
                 resetGameButton();
+                break;
+
+            case START_MAIN_GAME:
+                startMainGame();
                 break;
 
             case UNKNOWN_TYPE:
@@ -286,7 +296,19 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
     }
 
     private void resetGameButton() {
-        System.out.println("Hello from reset method");
+        for(int i = 0; i < gameButtons.length; i++){
+            if(!isButtonEnabled(gameButtons[i])){
+                gameButtons[i].setEnabledButton(EnabledButton.BUTTON_IS_ENABLED);
+                gameButtons[i].setButtonColor(Color.RED);
+                myGame.setNumberOfGames(0);
+            }
+        }
+    }
+
+    public void startMainGame(){
+        System.out.println("Hello from START GAME");
+        gameThread = new Thread(this);
+        gameThread.start();
     }
 
 
@@ -300,6 +322,8 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
         }
 
     }
+
+
 
 
 
@@ -337,3 +361,42 @@ public class MyPanel extends JPanel implements Runnable,KeyListener,MouseListene
     }
 
 }
+
+
+   /* public void detectButtonClicked(MouseEvent e){
+        int clickY = e.getY();
+        int clickX = e.getX();
+        for(int i = 0; i < numberOfGameButton.length; i++){
+            if (clickX >= numberOfGameButton[i].getButtonX() && clickX <= numberOfGameButton[i].getButtonX() + numberOfGameButton[i].getButtonWidth() && clickY >= numberOfGameButton[i].getButtonY() && clickY <= numberOfGameButton[i].getButtonY() + numberOfGameButton[i].getButtonHeight()) {
+                if (isButtonEnabled(numberOfGameButton[i])) {
+                    clickedButton = numberOfGameButton[i];
+                    handleButtonClicked(numberOfGameButton[i].getButtonType(), numberOfGameButton[i].getNumberOfGames());
+                    disableButtons();
+                }
+            }
+        }
+    }
+
+    private void disableButtons(){
+        for(int i = 0; i < numberOfGameButton.length;i++){
+            if(numberOfGameButton[i].getButtonType() == ButtonType.SET_NUMBER_OF_GAMES && clickedButton != numberOfGameButton[i]){
+                numberOfGameButton[i].setEnabledButton(EnabledButton.BUTTON_IS_NOT_ENABLED);
+                numberOfGameButton[i].setButtonColor(Color.gray);
+                System.out.println("hello");
+            }
+        }
+    }
+
+    private boolean isButtonEnabled(GameButton button){
+       return button.getEnabledButton(EnabledButton.BUTTON_IS_ENABLED) == EnabledButton.BUTTON_IS_ENABLED;
+    }*/
+
+        /*private void drawNumberOfGamesButtons(Graphics2D g2D) {
+        for (int i = 0; i < numberOfGameButton.length; i++) {
+            g2D.setColor(numberOfGameButton[i].getButtonColor());
+            g2D.fillRect(numberOfGameButton[i].getButtonX(), numberOfGameButton[i].getButtonY(), numberOfGameButton[i].getButtonWidth(), numberOfGameButton[i].getButtonHeight());
+            g2D.setFont(numberOfGameButton[i].getButtonTextFont());
+            g2D.setColor(numberOfGameButton[i].getTextColor());
+            g2D.drawString(numberOfGameButton[i].getButtonLabel(), numberOfGameButton[i].getButtonTextX(), numberOfGameButton[i].getButtonTextY());
+        }
+    }*/

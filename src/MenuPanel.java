@@ -25,6 +25,7 @@ public class MenuPanel extends JPanel implements MouseListener{
         this.setPreferredSize(new Dimension(MAIN_MENU_WINDOW_WIDTH,MAIN_MENU_WINDOW_HEIGHT));
         this.setBackground(Color.BLACK);
         this.addMouseListener(this);
+        frame.setResizable(false);
 
     }
 
@@ -62,8 +63,11 @@ public class MenuPanel extends JPanel implements MouseListener{
     private void handleButtonClicked(ButtonType type) {
         switch(type) {
             case START_GAME:
-                frame.startGame();
+                frame.start();
                 break;
+
+            case START_MAIN_GAME:
+                frame.startGame();
 
             case EXIT_GAME:
                 frame.exitGame();

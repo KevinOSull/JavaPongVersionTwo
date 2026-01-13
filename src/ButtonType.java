@@ -3,6 +3,7 @@ public enum ButtonType {
     MENU_BUTTON,
     PAUSE_BUTTON,
     RESET_GAME,
+    START_MAIN_GAME,
     UNKNOWN_TYPE,
     START_GAME,
     EXIT_GAME
